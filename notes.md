@@ -12,6 +12,13 @@ _*Dra. Eugenia Érica Vera Cervantes*_
 ## Modelo Cliente-Servidor
 
 ## Actividades
+
 - Crear un servidor en Windows.
 - Crear un programa sencillo en HTML.
 - Ejecutarlo con `localhost`.
+
+## Notas
+
+Existe un servidor de ASP habilitado en `/opt/axonasp`, el cual sirve archivos en `/opt/axonasp/www/` utilizando el puerto `:8801` y se dejó un enlace simbólico para poder usar la ruta bajo la cual escribo las prácticas: `/media/darkseid/DATA/Repos/web-apps-development/practices`. Se debe verificar el inicio de `AxonASPServer.service` con `systemctl`.
+
+[Ver servidor](http://localhost:8801/school).
