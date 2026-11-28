@@ -11,26 +11,10 @@
 
 Explorar los fundamentos de ASP Clásico (Active Server Pages) con VBScript mediante siete ejemplos progresivos que abarcan desde el paso de HTML puro por el servidor hasta la generación dinámica de tablas con estructuras de control anidadas, validando el procesamiento del lado del servidor a través del motor AxonASP.
 
-## 3. Entorno y requisitos
+## 3. Entorno
 
-- Sistema operativo: Linux (Pop!_OS)
 - Servidor ASP: AxonASP (puerto `8801`)
 - Lenguaje: VBScript (ASP Clásico)
-- Ruta de trabajo: `/media/darkseid/DATA/Repos/web-apps-development/practices/activity-3`
-- Script auxiliar: `fetch-asp.sh` — envía cada `.asp` al servidor AxonASP y guarda la respuesta HTML
-- Servicio: `AxonASPServer.service`
-
-Inicio del servidor (en caso de ser necesario):
-
-```bash
-sudo systemctl start AxonASPServer.service
-```
-
-Verificación de disponibilidad:
-
-```bash
-curl -I http://localhost:8801/school/activity-3/example-1.asp
-```
 
 ## 4. Implementación
 
@@ -56,6 +40,22 @@ Este ejemplo demuestra que el motor ASP procesa y sirve HTML sin modificaciones 
 
 El servidor devuelve el contenido tal cual, probando que el motor ASP no interfiere con el marcado HTML estándar.
 
+**Salida generada:**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de HTML</title>
+</head>
+<body>
+    <p>Los códigos ASP soportan y procesan HTML puro.</p>
+</body>
+</html>
+```
+
 ### 4.2 Ejemplo 2 — Bucle `<% for %>` con salida `<%= %>`
 
 Introduce el bloque de código `<% ... %>` para ejecutar VBScript del lado del servidor y la expresión `<%= expr %>` para imprimir valores dinámicos.
@@ -79,6 +79,26 @@ Introduce el bloque de código `<% ... %>` para ejecutar VBScript del lado del s
 ```
 
 El bucle genera tres párrafos numerados del lado del servidor antes de enviar la respuesta al cliente.
+
+**Salida generada:**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de ASP</title>
+</head>
+<body>
+    <p>Texto HTML original en el cuerpo del documento.</p>
+    <p>Los códigos ASP soportan y procesan HTML.</p>
+            <p>Este es el párrafo número 1</p>
+            <p>Este es el párrafo número 2</p>
+            <p>Este es el párrafo número 3</p>
+    </body>
+</html>
+```
 
 ### 4.3 Ejemplo 3 — Suma acumulativa con `for`
 
@@ -109,6 +129,28 @@ Implementa un acumulador que suma los primeros 100 enteros positivos utilizando 
 
 El cálculo se realiza íntegramente en el servidor; el cliente solo recibe el resultado `5050`.
 
+**Salida generada:**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo simple 3</title>
+</head>
+
+<body>
+    <p>
+        La suma de los 100 primeros números enteros es:
+        5050    </p>
+
+</body>
+
+</html>
+```
+
 ### 4.4 Ejemplo 4 — Atributos dinámicos con bucle
 
 Genera dinámicamente el atributo `size` de la etiqueta `<font>` variando el valor en cada iteración.
@@ -131,6 +173,26 @@ Genera dinámicamente el atributo `size` de la etiqueta `<font>` variando el val
 
 Se renderizan cinco líneas de texto con tamaños de fuente del 3 al 7, demostrando la interpolación de variables dentro de atributos HTML.
 
+**Salida generada:**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo simple 4</title>
+</head>
+<body>
+            <font size="3">Hola a todos</font>
+            <font size="4">Hola a todos</font>
+            <font size="5">Hola a todos</font>
+            <font size="6">Hola a todos</font>
+            <font size="7">Hola a todos</font>
+    </body>
+</html>
+```
+
 ### 4.5 Ejemplo 5 — Fecha y hora del servidor
 
 Emplea la expresión inline `<%= %>` con las funciones `date` y `Time` de VBScript para mostrar la fecha y hora actuales del servidor.
@@ -150,6 +212,21 @@ Emplea la expresión inline `<%= %>` con las funciones `date` y `Time` de VBScri
 ```
 
 La salida refleja el reloj del sistema donde corre AxonASP, proporcionando contenido dinámico que cambia en cada petición.
+
+**Salida generada:**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo 5</title>
+</head>
+<body>
+    Hola, hoy es día 6/15/2026, hora 6:45:30 PM</body>
+</html>
+```
 
 ### 4.6 Ejemplo 6 — Variables, condicionales y funciones de fecha
 
@@ -186,6 +263,23 @@ Declara variables con `Dim`, utiliza `Month(Now)` para obtener el mes actual y e
 
 Dado que la ejecución ocurre en junio (mes 6), la condición evaluó `False` y se mostró el mensaje de la rama `Else`.
 
+**Salida generada:**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo simple 6</title>
+</head>
+<body>
+        
+    <p>¡Qué importa el calor cuando tenemos vacaciones!</p>
+</body>
+</html>
+```
+
 ### 4.7 Ejemplo 7 — Tabla de multiplicar con bucles anidados
 
 Genera una tabla HTML de 10×10 con los productos de la tabla de multiplicar, utilizando bucles `for` anidados.
@@ -215,50 +309,148 @@ Genera una tabla HTML de 10×10 con los productos de la tabla de multiplicar, ut
 
 El servidor genera las 100 celdas antes de enviar la respuesta, demostrando la generación completa de HTML estructurado desde VBScript.
 
+**Salida generada:**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo simple 7</title>
+</head>
+<body>
+    <p>
+        Tabla de multiplicar sin cabeceras
+    </p>
+    <table border="1">
+                    <tr>
+                                    <td>1</td>
+                                    <td>2</td>
+                                    <td>3</td>
+                                    <td>4</td>
+                                    <td>5</td>
+                                    <td>6</td>
+                                    <td>7</td>
+                                    <td>8</td>
+                                    <td>9</td>
+                                    <td>10</td>
+                            </tr>
+                    <tr>
+                                    <td>2</td>
+                                    <td>4</td>
+                                    <td>6</td>
+                                    <td>8</td>
+                                    <td>10</td>
+                                    <td>12</td>
+                                    <td>14</td>
+                                    <td>16</td>
+                                    <td>18</td>
+                                    <td>20</td>
+                            </tr>
+                    <tr>
+                                    <td>3</td>
+                                    <td>6</td>
+                                    <td>9</td>
+                                    <td>12</td>
+                                    <td>15</td>
+                                    <td>18</td>
+                                    <td>21</td>
+                                    <td>24</td>
+                                    <td>27</td>
+                                    <td>30</td>
+                            </tr>
+                    <tr>
+                                    <td>4</td>
+                                    <td>8</td>
+                                    <td>12</td>
+                                    <td>16</td>
+                                    <td>20</td>
+                                    <td>24</td>
+                                    <td>28</td>
+                                    <td>32</td>
+                                    <td>36</td>
+                                    <td>40</td>
+                            </tr>
+                    <tr>
+                                    <td>5</td>
+                                    <td>10</td>
+                                    <td>15</td>
+                                    <td>20</td>
+                                    <td>25</td>
+                                    <td>30</td>
+                                    <td>35</td>
+                                    <td>40</td>
+                                    <td>45</td>
+                                    <td>50</td>
+                            </tr>
+                    <tr>
+                                    <td>6</td>
+                                    <td>12</td>
+                                    <td>18</td>
+                                    <td>24</td>
+                                    <td>30</td>
+                                    <td>36</td>
+                                    <td>42</td>
+                                    <td>48</td>
+                                    <td>54</td>
+                                    <td>60</td>
+                            </tr>
+                    <tr>
+                                    <td>7</td>
+                                    <td>14</td>
+                                    <td>21</td>
+                                    <td>28</td>
+                                    <td>35</td>
+                                    <td>42</td>
+                                    <td>49</td>
+                                    <td>56</td>
+                                    <td>63</td>
+                                    <td>70</td>
+                            </tr>
+                    <tr>
+                                    <td>8</td>
+                                    <td>16</td>
+                                    <td>24</td>
+                                    <td>32</td>
+                                    <td>40</td>
+                                    <td>48</td>
+                                    <td>56</td>
+                                    <td>64</td>
+                                    <td>72</td>
+                                    <td>80</td>
+                            </tr>
+                    <tr>
+                                    <td>9</td>
+                                    <td>18</td>
+                                    <td>27</td>
+                                    <td>36</td>
+                                    <td>45</td>
+                                    <td>54</td>
+                                    <td>63</td>
+                                    <td>72</td>
+                                    <td>81</td>
+                                    <td>90</td>
+                            </tr>
+                    <tr>
+                                    <td>10</td>
+                                    <td>20</td>
+                                    <td>30</td>
+                                    <td>40</td>
+                                    <td>50</td>
+                                    <td>60</td>
+                                    <td>70</td>
+                                    <td>80</td>
+                                    <td>90</td>
+                                    <td>100</td>
+                            </tr>
+        </body>
+</html>
+```
+
 ## 5. Ejecución
 
-Para cada ejemplo, se utiliza el script auxiliar `fetch-asp.sh` desde la raíz del repositorio:
-
-```bash
-# Ejemplo 1
-./fetch-asp.sh practices/activity-3/example-1.asp
-
-# Ejemplo 2
-./fetch-asp.sh practices/activity-3/example-2.asp
-
-# Ejemplo 3
-./fetch-asp.sh practices/activity-3/example-3.asp
-
-# Ejemplo 4
-./fetch-asp.sh practices/activity-3/example-4.asp
-
-# Ejemplo 5
-./fetch-asp.sh practices/activity-3/example-5.asp
-
-# Ejemplo 6
-./fetch-asp.sh practices/activity-3/example-6.asp
-
-# Ejemplo 7
-./fetch-asp.sh practices/activity-3/example-7.asp
-```
-
-O alternativamente, acceder directamente desde el navegador:
-
-```
-http://localhost:8801/school/activity-3/example-1.asp
-http://localhost:8801/school/activity-3/example-2.asp
-...
-http://localhost:8801/school/activity-3/example-7.asp
-```
-
-Verificación de sintaxis de los archivos ASP (validación básica de estructura):
-
-```bash
-for f in practices/activity-3/*.asp; do
-    echo "=== $f ==="
-    head -1 "$f"
-done
-```
+Cada ejemplo se ejecutó abriendo el archivo `.asp` correspondiente en el navegador a través del servidor local.
 
 ## 6. Evidencias de ejecución
 
